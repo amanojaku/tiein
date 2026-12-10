@@ -1,12 +1,11 @@
 import { getLocations, getUserLocation } from "@/lib/supabase/queries"
 import CreatePostForm from "./form"
-import { createClient } from "@/lib/supabase/serverClient"
 import CreatePageHeader from "./header"
+import { getCurrentUser } from "@/lib/auth/getCurrentUser"
 
 const CreatePostPage = async () => {
-  const supabase = await createClient()
-  const { data: { user } } = await supabase.auth.getUser()
-  const homeState = !user ? null : await getUserLocation(user?.id)
+  const currentUser = await getCurrentUser()
+  const homeState = !currentUser ? null : await getUserLocation(currentUser.id)
 
   const locations = await getLocations()
   return (
