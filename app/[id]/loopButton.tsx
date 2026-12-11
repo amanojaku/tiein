@@ -2,24 +2,24 @@
 import { LoopIn, UnLoop } from "@/actions/loop-in";
 import { useState } from "react";
 
-const LoopButton = ({ user, post, loopedIn }: { user: string, post: number, loopedIn: boolean }) => {
+const LoopButton = ({ post, loopedIn }: { post: number, loopedIn: boolean }) => {
   const [loop, setLoop] = useState<boolean>(loopedIn)
-  const handleClick = () => {
-    if (loop)
-      UnLoop({ user: user, post: post })
-    else
-      LoopIn({ user: user, post: post })
+  const handleClick = async () => {
+    const newState = !loop
+    const actionToCall = newState ? LoopIn : UnLoop
+    setLoop(newState)
 
-    setLoop(!loop)
+    try {
+      await actionToCall(post)
+    } catch {
+      setLoop(!newState)
+    }
   }
+
   return (
-    <>
-      {user &&
-        <div className="postLink h-16 flex justify-center" onClick={handleClick}>
-          <img className="h-full w-auto" src={loop ? "account/loop-inactive.png" : "account/loop-active.png"} />
-        </div >
-      }
-    </>
+    <div className="postLink h-16 flex justify-center" onClick={handleClick}>
+      <img className="h-full w-auto" src={loop ? "account/loop-inactive.png" : "account/loop-active.png"} alt={loop ? "Loop in" : "Unloop"} />
+    </div>
   )
 }
 

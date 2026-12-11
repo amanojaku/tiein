@@ -24,7 +24,7 @@ export const PostSchema = z.object({
   content: z.string().optional(),
   title: z.string().min(5, "The title must have at least 5 characters"),
   image: z.instanceof(FormData),
-  date: z.date("Select a date"),
+  date: z.iso.date("Select a date"),
   state: z.number("Please select a state").min(1, "Please select a state"),
   time: z.string("Select a starting time")
 })
@@ -32,7 +32,8 @@ export const PostSchema = z.object({
 export const PostWithImageSchema =
   PostSchema.omit({ image: true })
     .extend({
-      image: z.unknown().transform(value => { return value as (FileList) }).optional()
+      image: z.unknown().transform(value => { return value as (FileList) }).optional(),
+      date: z.date("Select a date")
 })
 
 export const CommentSchema = z.object({

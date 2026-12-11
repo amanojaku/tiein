@@ -6,15 +6,16 @@ import { revalidatePath } from "next/cache"
 import { redirect } from "next/navigation"
 import { slugify } from "@/utils/slugify"
 import { uploadImage } from "@/lib/supabase/upload-image"
+import { getCurrentUser } from "@/lib/auth/getCurrentUser"
 
 export const CreatePost = async (userdata: z.infer<typeof PostSchema>) => {
    const supabase = await createClient()
-   const { data: { user } } = await supabase.auth.getUser()
-   if (!user) { throw new Error("Not authorised") }
+   const currentUser = await getCurrentUser()
+   if (!currentUser) { throw new Error("Not authorised")}
 
    const parsedData = PostSchema.parse(userdata)
    const slug = slugify(parsedData.title)
-   const imageFile = userdata.image?.get('image')
+   const imageFile = parsedData.image?.get('image')
    if (!(imageFile instanceof File) && imageFile !== null && imageFile !== "undefined") {
       throw new Error("Malformed Image file")
    }
@@ -22,7 +23,7 @@ export const CreatePost = async (userdata: z.infer<typeof PostSchema>) => {
    const publicImageUrl = (imageFile && imageFile !== "undefined") ? await uploadImage(imageFile) : null
 
    const { data } = await supabase.from("posts")
-      .insert([{ ...parsedData, author: user.id, image: publicImageUrl, slug: slug }])
+      .insert({ ...parsedData, author: currentUser.id, image: publicImageUrl, slug: slug })
       .select("id")
       .single()
       .throwOnError()

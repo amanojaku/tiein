@@ -1,11 +1,9 @@
-import Link from 'next/link'
 import AccountLinks from "@/components/Header/accountLinks"
-import { createClient } from "@/lib/supabase/serverClient"
-import Title from '../Title'
+import Title from "@/components/Title"
+import { getCurrentUser } from "@/lib/auth/getCurrentUser"
 
 const EventHeader = async ({ children }: { children: React.ReactNode }) => {
-  const supabase = await createClient()
-  const { data: { user } } = await supabase.auth.getUser();
+  const currentUser = await getCurrentUser()
 
   return (
     <div className="relative flex flex-wrap justify-between w-full md:p-4">
@@ -14,7 +12,7 @@ const EventHeader = async ({ children }: { children: React.ReactNode }) => {
       </div>
       {children}
       <div className="min-w-25 top-0 flex items-center basis-2/5 p-4 justify-end md:items-start md:pt-8 md:self-start md:basis-2/23 sticky bg-blue order-2 z-10 md:order-3">
-        <AccountLinks loggedIn={user ? true : false} />
+        <AccountLinks loggedIn={!!currentUser} />
       </div>
     </div>
   )

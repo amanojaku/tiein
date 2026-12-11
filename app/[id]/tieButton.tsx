@@ -2,26 +2,25 @@
 import { TieIn, UnTie } from "@/actions/tie-in";
 import { useState } from "react";
 
-const TieButton = ({ user, post, tiedIn }: { user: string, post: number, tiedIn: boolean }) => {
+const TieButton = ({ post, tiedIn }: { post: number, tiedIn: boolean }) => {
   const [tieIn, setTieIn] = useState<boolean>(tiedIn)
 
-  const handleClick = () => {
-    if (tieIn)
-      UnTie({ user: user, post: post })
-    else
-      TieIn({ user: user, post: post })
+  const handleClick = async () => {
+    const newState = !tieIn
+    const actionToCall = newState ? TieIn : UnTie
+    setTieIn(newState)
 
-    setTieIn(!tieIn)
+    try {
+      await actionToCall(post)
+    } catch {
+      setTieIn(!newState)
+    }
   }
 
   return (
-    <>
-      {user &&
-        <div className="postLink" onClick={handleClick}>
-          {tieIn ? "Untie" : "Tie In"}
-        </div >
-      }
-    </>
+    <div className="postLink" onClick={handleClick}>
+      {tieIn ? "Untie" : "Tie In"}
+    </div>
   )
 }
 

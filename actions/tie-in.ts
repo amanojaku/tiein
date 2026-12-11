@@ -1,24 +1,34 @@
 'use server'
+import { getCurrentUser } from "@/lib/auth/getCurrentUser"
 import { createClient } from "@/lib/supabase/serverClient"
 import { revalidatePath } from "next/cache"
 
-export const TieIn = async ({ user, post }: { user: string, post: number }) => {
+export const TieIn = async (post: number) => {
   const supabase = await createClient()
+  const currentUser = await getCurrentUser()
+  if (!currentUser)
+    throw new Error("Unauthorised")
 
-  const { data, error } = await supabase
+  await supabase
     .from("ties")
-    .insert({ user_id: user, post: post })
-    .single()
+    .insert({ user_id: currentUser.id, post: post })
+    .throwOnError()
+
+  revalidatePath("/")
 }
 
-export const UnTie = async ({ user, post }: { user: string, post: number }) => {
+export const UnTie = async (post: number) => {
   const supabase = await createClient()
+  const currentUser = await getCurrentUser()
+  if (!currentUser)
+    throw new Error("Unauthorised")
 
-  const { data, error } = await supabase
+  await supabase
     .from("ties")
     .delete()
-    .eq("user_id", user)
+    .eq("user_id", currentUser.id)
     .eq("post", post)
+    .throwOnError()
 
   revalidatePath("/")
 }

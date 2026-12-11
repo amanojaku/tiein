@@ -22,8 +22,8 @@ export type Database = {
           id: number
           parent: number | null
           post: number
-          replies: number[] | null
         }
+        ComputedFields: never
         Insert: {
           author: string
           content: string
@@ -31,7 +31,6 @@ export type Database = {
           id?: number
           parent?: number | null
           post: number
-          replies?: number[] | null
         }
         Update: {
           author?: string
@@ -40,7 +39,6 @@ export type Database = {
           id?: number
           parent?: number | null
           post?: number
-          replies?: number[] | null
         }
         Relationships: [
           {
@@ -72,6 +70,7 @@ export type Database = {
           id: number
           location: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           id?: number
@@ -91,6 +90,7 @@ export type Database = {
           post: number | null
           user_id: string | null
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           id?: number
@@ -124,7 +124,7 @@ export type Database = {
         Row: {
           author: string
           category: string | null
-          content: string
+          content: string | null
           created_at: string
           date: string
           id: number
@@ -134,10 +134,11 @@ export type Database = {
           time: string
           title: string
         }
+        ComputedFields: never
         Insert: {
           author: string
           category?: string | null
-          content: string
+          content?: string | null
           created_at?: string
           date: string
           id?: number
@@ -150,7 +151,7 @@ export type Database = {
         Update: {
           author?: string
           category?: string | null
-          content?: string
+          content?: string | null
           created_at?: string
           date?: string
           id?: number
@@ -184,6 +185,7 @@ export type Database = {
           post: number | null
           user_id: string | null
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           id?: number
@@ -221,6 +223,7 @@ export type Database = {
           state: number | null
           username: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           email: string
@@ -250,6 +253,10 @@ export type Database = {
       [_ in never]: never
     }
     Functions: {
+      delete_user_and_related_data: {
+        Args: { p_user_id: string }
+        Returns: undefined
+      }
       hook_reject_duplicate_display_name: {
         Args: { event: Json }
         Returns: Json

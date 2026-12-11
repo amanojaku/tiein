@@ -1,20 +1,34 @@
 'use server'
+import { getCurrentUser } from "@/lib/auth/getCurrentUser"
 import { createClient } from "@/lib/supabase/serverClient"
+import { revalidatePath } from "next/cache"
 
-export const LoopIn = async ({ user, post }: { user: string, post: number }) => {
+export const LoopIn = async (post: number) => {
   const supabase = await createClient()
+  const currentUser = await getCurrentUser()
+  if (!currentUser)
+    throw new Error("Unauthorised")
 
-  const { data, error } = await supabase
+  await supabase
     .from("loops")
-    .insert({ user_id: user, post: post })
+    .insert({ user_id: currentUser.id, post: post })
+    .throwOnError()
+    
+  revalidatePath("/")
 }
 
-export const UnLoop = async ({ user, post }: { user: string, post: number }) => {
+export const UnLoop = async (post: number) => {
   const supabase = await createClient()
+  const currentUser = await getCurrentUser()
+  if (!currentUser)
+    throw new Error("Unauthorised")
 
-  const { data, error } = await supabase
+  await supabase
     .from("loops")
     .delete()
-    .eq("user_id", user)
+    .eq("user_id", currentUser.id)
     .eq("post", post)
+    .throwOnError()
+
+  revalidatePath("/")
 }

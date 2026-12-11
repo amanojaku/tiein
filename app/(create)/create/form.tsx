@@ -81,7 +81,7 @@ const CreatePostForm = ({ states, homeState }: { states: StateType[], homeState:
           content: values.content,
           title: values.title,
           image: imageForm,
-          date: values.date,
+          date: format(values.date, "yyyy-MM-dd"),
           state: values.state,
           time: time!
         })

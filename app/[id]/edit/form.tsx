@@ -26,7 +26,7 @@ import { zodResolver } from "@hookform/resolvers/zod"
 import { PostWithImageSchema } from "@/actions/schemas"
 import { useMutation } from "@tanstack/react-query"
 import { EditPost } from "@/actions/edit-post"
-import { format } from "date-fns"
+import { format, parseISO } from "date-fns"
 
 const EditForm = ({ initialValues, slug, states }: { initialValues: Pick<Tables<"posts">, "title" | "content" | "image" | "state" | "date" | "time">, slug: string, states: StateType[] }) => {
   const [time, setTime] = useState<string | null>(initialValues.time)
@@ -34,7 +34,7 @@ const EditForm = ({ initialValues, slug, states }: { initialValues: Pick<Tables<
   const [preview, setPreview] = useState<string | null>(initialValues.image)
   const { register, handleSubmit, control, formState: { errors } } = useForm({
     resolver: zodResolver(PostWithImageSchema),
-    defaultValues: { ...initialValues, date: new Date(initialValues.date) }
+    defaultValues: { ...initialValues, date: parseISO(initialValues.date), content: initialValues.content || "" }
   })
 
   const { mutate } = useMutation({
@@ -78,7 +78,8 @@ const EditForm = ({ initialValues, slug, states }: { initialValues: Pick<Tables<
           {
             ...values,
             image: imageForm,
-            time: time!
+            time: time!,
+            date: format(values.date, "yyyy-MM-dd")
           },
           slug: slug
         })
