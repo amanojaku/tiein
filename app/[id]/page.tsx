@@ -1,4 +1,4 @@
-import { checkUserLoops, checkUserTies, getComments, getSinglePost } from "@/lib/supabase/queries"
+import { getSinglePost, getComments, checkUserLoops, checkUserTies } from "@/lib/d1/queries"
 import Link from "next/link"
 import LoopButton from "./loopButton"
 import TieButton from "./tieButton"
@@ -9,7 +9,7 @@ import { getCurrentUser } from "@/lib/auth/getCurrentUser"
 const PostPage = async ({ params }: { params: Promise<{ id: string }> }) => {
   const { id } = await params
   const pageId = parseInt(id.split("-")[0])
-  const [{ data }, currentUser, comments] = await Promise.all([
+  const [data, currentUser, comments] = await Promise.all([
     getSinglePost(pageId),
     getCurrentUser(),
     getComments(pageId)

@@ -1,5 +1,5 @@
 'use server'
-import { createClient } from "@/lib/supabase/serverClient"
+import { getDb } from "@/lib/d1/db"
 import { PostSchema } from "./schemas"
 import z from "zod"
 import { revalidatePath } from "next/cache"
@@ -8,13 +8,17 @@ import { uploadImage } from "@/lib/supabase/upload-image"
 import { getCurrentUser } from "@/lib/auth/getCurrentUser"
 
 export const EditPost = async ({ postData, slug }: { postData: z.infer<typeof PostSchema>, slug: string }) => {
-  const supabase = await createClient()
   const currentUser = await getCurrentUser()
   if (!currentUser) { throw new Error("Not authorised") }
   const parsedData = PostSchema.parse(postData)
   const postId = parseInt(slug.split("-")[0])
 
-  const { data: post } = await supabase.from("posts").select("image").eq("id", postId).eq("author", currentUser.id).single()
+  const db = await getDb()
+  const post = await db
+    .prepare("SELECT image FROM posts WHERE id = ? AND author = ?")
+    .bind(postId, currentUser.id)
+    .first<{image: string | null}>()
+
   if (!post) throw new Error("Post doesn't exist!")
 
   const imageFile = parsedData.image?.get('image')
@@ -29,12 +33,24 @@ export const EditPost = async ({ postData, slug }: { postData: z.infer<typeof Po
     imageUrl = imageFile ? await uploadImage(imageFile) : null
   }
 
-  await supabase.from("posts")
-    .update({ ...parsedData, image: imageUrl })
-    .eq("id", postId)
-    .eq("author", currentUser.id)
-    .single()
-    .throwOnError()
+  await db
+    .prepare(
+      `UPDATE posts
+      SET title =  ?, content = ?, image = ?, date = ?, time = ?, state = ?
+      WHERE id = ? and author = ?`
+    )
+    .bind(
+      parsedData.title,
+      parsedData.content ?? null,
+      imageUrl === undefined ? post.image : imageUrl,
+      parsedData.date,
+      parsedData.time,
+      parsedData.state,
+      postId,
+      currentUser.id
+    )
+    .run()
+    
 
   revalidatePath('/')
   redirect(`/${slug}`)

@@ -1,8 +1,6 @@
-
-import Link from "next/link"
 import SignUpForm from "./form"
 import About from "@/components/About"
-import { getLocations } from "@/lib/supabase/queries"
+import { getLocations } from "@/lib/d1/queries"
 import Title from "@/components/Title"
 
 const SignUpPage = async () => {

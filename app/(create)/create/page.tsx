@@ -1,8 +1,7 @@
-import { getLocations, getUserLocation } from "@/lib/supabase/queries"
 import CreatePostForm from "./form"
 import CreatePageHeader from "./header"
 import { getCurrentUser } from "@/lib/auth/getCurrentUser"
-
+import { getLocations, getUserLocation } from "@/lib/d1/queries"
 const CreatePostPage = async () => {
   const currentUser = await getCurrentUser()
   const homeState = !currentUser ? null : await getUserLocation(currentUser.id)

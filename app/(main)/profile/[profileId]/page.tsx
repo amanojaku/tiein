@@ -1,4 +1,4 @@
-import { getUserName, getUserPosts  } from "@/lib/supabase/queries"
+import { getUserName, getUserPosts  } from "@/lib/d1/queries"
 import Link from "next/link"
 import UserTies from "../ties"
 import UserLoops from "../loops"
@@ -6,7 +6,7 @@ import { getCurrentUser } from "@/lib/auth/getCurrentUser"
 
 const ProfilePage = async ({ params }: { params: Promise<{ profileId: string }> }) => {
   const { profileId } = await params
-  const [{ data }, currentUser, profileName] = await Promise.all([
+  const [data, currentUser, profileName] = await Promise.all([
     getUserPosts(profileId),
     getCurrentUser(),
     getUserName(profileId)

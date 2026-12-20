@@ -1,13 +1,12 @@
-import { getLocations, getSinglePostToEdit } from "@/lib/supabase/queries"
 import { redirect } from "next/navigation"
 import EditForm from "./form"
 import { getCurrentUser } from "@/lib/auth/getCurrentUser"
-
+import { getLocations, getSinglePostToEdit  } from "@/lib/d1/queries"
 const EditPostPage = async ({ params }: { params: Promise<{ id: string }> }) => {
   const { id } = await params
   const pageId = parseInt(id.split("-")[0])
 
-  const [{ data }, currentUser, locations] = await Promise.all([
+  const [data, currentUser, locations] = await Promise.all([
     getSinglePostToEdit(pageId),
     getCurrentUser(),
     getLocations()

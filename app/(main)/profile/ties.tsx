@@ -1,4 +1,4 @@
-import { getUserTies } from "@/lib/supabase/queries"
+import { getUserTies } from "@/lib/d1/queries"
 import Link from "next/link"
 
 const UserTies = async ({ id, userName, isAuthor }: { id: string, userName:string, isAuthor:boolean }) => {

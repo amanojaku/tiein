@@ -17,6 +17,7 @@ import {
   SelectValue,
 } from "@/components/ui/select"
 import TieInButton from '../tieInButton'
+import ErrorMessage from '@/components/ErrorMessage'
 
 type StateType = {
   id: number,
@@ -32,7 +33,7 @@ const SignUpForm = ({ states }: { states: StateType[] }) => {
   const [serverError, setServerError] = useState<ServerError | undefined>(undefined)
 
   const locations = states.map(state => ({
-    value: state.id,
+    value: String(state.id),
     label: state.location
   }))
   const { register, handleSubmit, control, formState: { errors } } = useForm({
@@ -50,7 +51,9 @@ const SignUpForm = ({ states }: { states: StateType[] }) => {
 
   return (
     <>
-      <form onSubmit={handleSubmit(values => mutate(values))}
+      <form onSubmit={handleSubmit(values => {
+        mutate(values)}
+      )}
         className="flex flex-col w-full max-w-[400px]">
         <input className="textInput" {...register("email")} placeholder="Email" />
         {errors.email && <p>{errors.email.message}</p>}
@@ -78,7 +81,7 @@ const SignUpForm = ({ states }: { states: StateType[] }) => {
                   <SelectContent>
                     <SelectGroup>
                       {locations.map((state) => (
-                        <SelectItem key={state.value} value={state.label}>
+                        <SelectItem key={state.value} value={state.value}>
                           {state.label}
                         </SelectItem>
                       ))}
@@ -93,6 +96,7 @@ const SignUpForm = ({ states }: { states: StateType[] }) => {
           />
         }
         <TieInButton />
+        {error && <ErrorMessage message={error.message} />}
         <p className="my-2 opacity-75">Have an account? Sign in <Link className="line link" href="/login">here</Link></p>
       </form>
     </>

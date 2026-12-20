@@ -1,9 +1,9 @@
 import HomePosts from "@/components/Posts/home-posts";
 import { getCurrentUser } from "@/lib/auth/getCurrentUser";
-import { getHomePosts, getLocations, getUserLocation } from "@/lib/supabase/queries";
+import { getHomePosts, getLocations, getUserLocation } from "@/lib/d1/queries";
 
 export default async function Home() {
-  const [userLocation, locations, { data: posts }] = await Promise.all([
+  const [userLocation, locations, posts ] = await Promise.all([
     getCurrentUser().then(user => user ? getUserLocation(user.id) : null),
     getLocations(),
     getHomePosts()

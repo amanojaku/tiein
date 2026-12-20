@@ -1,4 +1,4 @@
-import { getUserLoops, getUserTies } from "@/lib/supabase/queries"
+import { getUserLoops } from "@/lib/d1/queries"
 import Link from "next/link"
 
 const UserLoops = async ({ id, userName, isAuthor }: { id: string, userName:string, isAuthor:boolean }) => {
