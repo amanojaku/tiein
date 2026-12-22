@@ -3,7 +3,7 @@ import z from "zod";
 export const SignUpSchema = z.object({
   email: z.email(),
   username: z.string().min(6, "You need at least 6 characters in your username"),
-  password: z.string().min(6, "You need a minimum of 6 characters in your password"),
+  password: z.string().min(8, "You need a minimum of 8 characters in your password"),
   state: z.coerce.number().min(1, "Please select a state")
 })
 

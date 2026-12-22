@@ -18,6 +18,7 @@ import {
 } from "@/components/ui/select"
 import TieInButton from '../tieInButton'
 import ErrorMessage from '@/components/ErrorMessage'
+import { requestToResourceInput } from 'better-auth'
 
 type StateType = {
   id: number,
@@ -43,9 +44,12 @@ const SignUpForm = ({ states }: { states: StateType[] }) => {
   const { mutate, error } = useMutation({
     mutationFn: SignUp,
     onSuccess: (result) => {
-      setServerError(result ? { type: result.type, message: result.message } : undefined)
-      router.push("/")
-      router.refresh()
+      if (result) {
+        setServerError({ type: result.type, message: result.message })
+        return
+      }
+    router.push("/")
+    router.refresh()
     }
   })
 

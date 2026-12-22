@@ -1,16 +1,25 @@
 'use server'
 
-import { createClient } from "@/lib/supabase/serverClient"
+import { getAuth } from "@/lib/auth/auth"
+import { APIError } from "better-auth/api"
+import { headers } from "next/headers"
 import { LogInSchema } from "./schemas"
 import z from "zod"
 
 
 export const LogIn = async (userdata: z.infer<typeof LogInSchema>) => {
-  const supabase = await createClient()
+  const auth = await getAuth()
   const parsedData = LogInSchema.parse(userdata)
-  const { error } = await supabase.auth.signInWithPassword({ ...parsedData })
+  try {
+    await auth.api.signInEmail({
+      body: { email: parsedData.email, password: parsedData.password },
+      headers: await headers()
+    })
+  } catch (error) {
+    if (error instanceof APIError) return { error: error.message }
+    throw error
+  }
 
-  if (error) return {error: error.message}
-  return {error: null}
+  return { error: null }
 }
 

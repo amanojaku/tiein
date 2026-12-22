@@ -1,10 +1,12 @@
+import { redirect } from "next/navigation"
 import CreatePostForm from "./form"
 import CreatePageHeader from "./header"
 import { getCurrentUser } from "@/lib/auth/getCurrentUser"
 import { getLocations, getUserLocation } from "@/lib/d1/queries"
 const CreatePostPage = async () => {
   const currentUser = await getCurrentUser()
-  const homeState = !currentUser ? null : await getUserLocation(currentUser.id)
+  if(!currentUser) redirect("/signup")
+  const homeState = await getUserLocation(currentUser.id)
 
   const locations = await getLocations()
   return (
