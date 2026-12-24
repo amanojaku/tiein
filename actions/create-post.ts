@@ -5,7 +5,7 @@ import z from "zod"
 import { revalidatePath } from "next/cache"
 import { redirect } from "next/navigation"
 import { slugify } from "@/utils/slugify"
-import { uploadImage } from "@/lib/supabase/upload-image"
+import { uploadImage } from "@/lib/r2/upload-image"
 import { getCurrentUser } from "@/lib/auth/getCurrentUser"
 
 export const CreatePost = async (userdata: z.infer<typeof PostSchema>) => {

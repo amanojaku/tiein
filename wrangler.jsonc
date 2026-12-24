@@ -27,5 +27,12 @@
       "database_name": "tiein-db",
       "database_id": "36666a9c-e562-4f38-8b43-c13b78b5098d"
     }
-  ]
+  ],
+
+	"r2_buckets": [
+		{
+			"binding" : "tiein_images",
+			"bucket_name" : "tiein-images"
+		}
+	]
 }
