@@ -1,7 +1,7 @@
-import { HomePostType } from "@/lib/supabase/queries"
+import { HomePost } from "@/lib/d1/queries"
 import Post from "../Post"
 
-const PastEvents = ({ posts, location }: { posts: HomePostType | null, location: string | null }) => {
+const PastEvents = ({ posts, location }: { posts: HomePost[] | null, location: string | null }) => {
   return (
     <div className="my-4">
       {posts && posts.length ?

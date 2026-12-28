@@ -1,10 +1,7 @@
-import { HomePostType } from "@/lib/supabase/queries";
+import { HomePost } from "@/lib/d1/queries";
 import Link from "next/link";
 
-type ArrayElement<T> = T extends (infer U)[] ? U : never
-type PostPropsType = ArrayElement<HomePostType>;
-
-const Post = ({ id, title, slug, image, }: PostPropsType) => {
+const Post = ({ id, title, slug, image, }: HomePost) => {
   return (
     <div key={id} className=" basis-full md:basis-[calc(50%-16px)] flex flex-col border overflow-hidden">
       <Link href={`/${id}-${slug}`}>

@@ -1,7 +1,7 @@
-import { HomePostType } from "@/lib/supabase/queries"
+import { HomePost } from "@/lib/d1/queries"
 import Post from "../Post"
 
-const TodaysEvents = ({ posts }: { posts: HomePostType | null }) => {
+const TodaysEvents = ({ posts }: { posts: HomePost[]| null }) => {
   return (
     <>
       {posts && posts.length ?

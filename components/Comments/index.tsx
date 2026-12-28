@@ -1,9 +1,9 @@
-import { CommentType } from "@/lib/supabase/queries"
+import { Comment } from "@/lib/d1/queries"
 import { buildCommentTree } from "@/utils/comment-tree"
 import NestedComment from "./nestedComments"
 import AddComment from "./addComment"
 
-const Comments = async ({ comments, postId, isAuthor, userId }: { comments: CommentType[] | null, postId: number, isAuthor: boolean, userId: string | null }) => {
+const Comments = async ({ comments, postId, isAuthor, userId }: { comments: Comment[] | null, postId: number, isAuthor: boolean, userId: string | null }) => {
   const commentTree = buildCommentTree(comments!) || []
 
   return (

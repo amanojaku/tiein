@@ -1,6 +1,6 @@
 'use client'
 
-import { getHomePosts, getUserLocation, HomePostType, getLocations } from "@/lib/supabase/queries";
+import { getHomePosts, getUserLocation, type HomePost, getLocations } from "@/lib/d1/queries";
 import { createClient } from "@/lib/supabase/browserClient";
 import { useEffect, useState } from "react";
 import StateSelectOption from "../StateSelect";
@@ -14,11 +14,11 @@ import PastEvents from "./PastEvents";
 const Posts = () => {
   const [loading, setLoading] = useState<boolean>(true)
   const [location, setLocation] = useState<number | null>(null)
-  const [posts, setPosts] = useState<HomePostType | null>(null)
-  const [todaysPosts, setTodaysPosts] = useState<HomePostType | null>(null)
-  const [locationPosts, setLocationPosts] = useState<HomePostType | null>(null)
-  const [upcomingPosts, setUpcomingPosts] = useState<HomePostType | null>(null)
-  const [pastPosts, setPastPosts] = useState<HomePostType | null>(null)
+  const [posts, setPosts] = useState<HomePost[] | null>(null)
+  const [todaysPosts, setTodaysPosts] = useState<HomePost[] | null>(null)
+  const [locationPosts, setLocationPosts] = useState<HomePost[] | null>(null)
+  const [upcomingPosts, setUpcomingPosts] = useState<HomePost[] | null>(null)
+  const [pastPosts, setPastPosts] = useState<HomePost[] | null>(null)
   const [states, setStates] = useState<StateType[] | null>(null)
   const [locationName, setLocationName] = useState<string | null>("Every Where")
   const [openStates, setOpenStates] = useState<boolean>(false)
@@ -52,7 +52,7 @@ const Posts = () => {
     const getPostsByLocation = async () => {
       try {
         setLoading(true)
-        const { data, error } = await getHomePosts();
+        const data = await getHomePosts();
         setPosts(data)
         if (data) {
           const statePosts = location ? data!.filter(item => item.state === location) : data

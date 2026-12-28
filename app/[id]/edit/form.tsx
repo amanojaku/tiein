@@ -7,7 +7,7 @@ import {
   PopoverTrigger,
 } from "@/components/ui/popover"
 import { SelectContent } from "@/components/ui/select"
-import { Tables } from "@/lib/supabase/database.types"
+import { PostToEdit} from "@/lib/d1/queries"
 import { Field, FieldError, FieldLabel } from "@/components/ui/field";
 import { Button } from "@/components/ui/button"
 import {
@@ -28,7 +28,7 @@ import { useMutation } from "@tanstack/react-query"
 import { EditPost } from "@/actions/edit-post"
 import { format, parseISO } from "date-fns"
 
-const EditForm = ({ initialValues, slug, states }: { initialValues: Pick<Tables<"posts">, "title" | "content" | "image" | "state" | "date" | "time">, slug: string, states: StateType[] }) => {
+const EditForm = ({ initialValues, slug, states }: { initialValues: Pick<PostToEdit, "title" | "content" | "image" | "state" | "date" | "time">, slug: string, states: StateType[] }) => {
   const [time, setTime] = useState<string | null>(initialValues.time)
   const [image, setImage] = useState<File | string | null>(initialValues.image)
   const [preview, setPreview] = useState<string | null>(initialValues.image)

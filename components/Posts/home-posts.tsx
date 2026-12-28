@@ -1,13 +1,13 @@
 'use client'
 
-import type { HomePostType } from "@/lib/supabase/queries";
+import type { HomePost } from "@/lib/d1/queries";
 import { useState } from "react";
 import StateSelectOption from "../StateSelect";
 import { CaretDownIcon } from "@phosphor-icons/react";
 import { StateType } from "@/utils/types";
 import Post from "./Post";
 
-const HomePosts = ({ posts, states, userLocation }: { userLocation: number | null, posts: HomePostType | null, states: StateType[] }) => {
+const HomePosts = ({ posts, states, userLocation }: { userLocation: number | null, posts: HomePost[] | null, states: StateType[] }) => {
   const [location, setLocation] = useState<number | null>(userLocation)
   const [openStates, setOpenStates] = useState<boolean>(false)
 
