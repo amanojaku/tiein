@@ -1,5 +1,3 @@
-import { CommentType } from "@/lib/supabase/queries";
-
 export type CommentTree = {
   id: number;
   content: string;

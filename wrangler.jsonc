@@ -24,8 +24,9 @@
   "d1_databases": [
     {
       "binding": "tiein_db",
-      "database_name": "tiein-db",
-      "database_id": "36666a9c-e562-4f38-8b43-c13b78b5098d"
+      "database_name": "tiein-australia",
+      "database_id": "bc218a5f-7e49-4723-b109-a82263a49f51"
+			
     }
   ],
 
